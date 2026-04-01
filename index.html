@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shreyash Shinde | Frontend Developer</title>
+  <style>
+    :root {
+      --accent: #2563eb;
+      --text: #1a1a1a;
+      --muted: #555;
+      --border: #ccc;
+      --light: #f0f0f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #e8e8e8;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* A4-ish page */
+    .page {
+      max-width: 820px;
+      margin: 32px auto;
+      background: #fff;
+      padding: 48px 52px;
+      border: 1px solid #ccc;
+    }
+
+    /* ── TOP HEADER ───────────────────────── */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+
+    .top-left h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .top-left .role {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .top-right {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .top-right a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── TWO-COLUMN BODY ───────────────────── */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 36px;
+    }
+
+    /* ── SECTION HEADING ───────────────────── */
+    .sec-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--text);
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--text);
+      margin-bottom: 12px;
+    }
+
+    .section { margin-bottom: 24px; }
+    .section:last-child { margin-bottom: 0; }
+
+    /* ── SKILLS ───────────────────────────── */
+    .skill-group { margin-bottom: 9px; }
+
+    .skill-group-name {
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .skill-group p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ──────────────────────────── */
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .contact-item .icon {
+      color: var(--accent);
+      font-weight: 700;
+      min-width: 14px;
+      font-size: 12px;
+    }
+
+    .contact-item a { color: var(--accent); text-decoration: none; }
+
+    /* ── EXPERIENCE / EDUCATION ENTRIES ───── */
+    .entry { margin-bottom: 14px; }
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .entry-header h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .entry-date {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-sub {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .entry ul {
+      padding-left: 15px;
+      margin-top: 4px;
+    }
+
+    .entry ul li {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .entry p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── PROJECTS (right col) ─────────────── */
+    .project-entry { margin-bottom: 13px; }
+    .project-entry:last-child { margin-bottom: 0; }
+
+    .project-entry .proj-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .project-entry h3 { font-size: 13.5px; font-weight: 700; }
+
+    .proj-tech {
+      font-size: 11px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .project-entry .proj-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .project-entry ul {
+      padding-left: 14px;
+      margin-top: 4px;
+    }
+
+    .project-entry ul li {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 10px 0;
+    }
+
+    /* ── PRINT ───────────────────────────── */
+    @media print {
+      body { background: white; }
+      .page { border: none; margin: 0; padding: 28px 36px; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TOP HEADER -->
+  <div class="top">
+    <div class="top-left">
+      <h1>Shreyash<br>Shinde</h1>
+      <p class="role">Frontend Developer</p>
+    </div>
+    <div class="top-right">
+      <div>shreyashvs2809@gmail.com</div>
+      <div>+91 8669012921</div>
+      <div><a href="https://github.com/shreyashvs28">github.com</a></div>
+      <div><a href="https://linkedin.com/in/shreyashvshinde">linkedin.com</a></div>
+      <div><a href="https://shreyashshinde.vercel.app">shreyashshinde.vercel.app</a></div>
+    </div>
+  </div>
+
+  <!-- TWO COLUMN BODY -->
+  <div class="body">
+
+    <!-- LEFT COLUMN -->
+    <div class="left">
+
+      <!-- SUMMARY -->
+      <div class="section">
+        <div class="sec-title">Summary</div>
+        <p style="font-size:12.5px; color:var(--muted); line-height:1.65;">
+          Frontend Developer with hands-on experience building real-world web applications using React, TypeScript, and modern UI frameworks. Strong in creating scalable, user-centric applications with clean and maintainable code. Focused on solving practical problems in EV management, AI-based systems, and real-time data interfaces.
+        </p>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="section">
+        <div class="sec-title">Skills</div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">Core Frontend</div>
+          <p>React, TypeScript, JavaScript (ES6+), Next.js, HTML5, CSS3, Tailwind CSS</p>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">UI & Interaction</div>
+          <p>Framer Motion, Three.js, Component Design, Interactive Dashboards</p>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">API & Data</div>
+          <p>REST APIs, Firebase, Real-Time Data Handling</p>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">AI Integration</div>
+          <p>OpenAI APIs, Groq API, Prompt Engineering</p>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">Backend Exposure</div>
+          <p>Node.js, Express.js, GraphQL, Authentication</p>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">Automation</div>
+          <p>n8n, Workflow Automation</p>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">Tools</div>
+          <p>Git, GitHub, Vercel, VS Code, Figma</p>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="section">
+        <div class="sec-title">Education</div>
+        <div class="entry">
+          <div class="entry-header">
+            <h3>B.Tech — Computer Engineering</h3>
+            <span class="entry-date">2024 – 2028*</span>
+          </div>
+          <p class="entry-sub">AISSMS Institute of Information Technology</p>
+          <p>Pune, Maharashtra</p>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENTS -->
+      <div class="section">
+        <div class="sec-title">Achievements</div>
+        <div class="entry">
+          <div class="entry-header">
+            <h3>Hackathon Participant</h3>
+          </div>
+          <p>Built AI Interview Simulator during a competitive hackathon — delivered full-stack video analysis product under time constraints.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right">
+
+      <!-- EXPERIENCE -->
+      <div class="section">
+        <div class="sec-title">Experience</div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <h3>Freelance Frontend Developer</h3>
+            <span class="entry-date">2023 – Present</span>
+          </div>
+          <p class="entry-sub">Self-employed / Independent Projects</p>
+          <ul>
+            <li>Designed and shipped multiple production-ready web applications end-to-end.</li>
+            <li>Integrated AI APIs (OpenAI, Groq) to build intelligent, adaptive user experiences.</li>
+            <li>Built real-time data interfaces using Firebase and third-party REST APIs.</li>
+            <li>Delivered responsive, accessible UIs with React, TypeScript, and Tailwind CSS.</li>
+            <li>Deployed and maintained projects on Vercel with CI/CD via GitHub.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="section">
+        <div class="sec-title">Projects</div>
+
+        <div class="project-entry">
+          <div class="proj-header">
+            <h3>Chargeflow UI</h3>
+            <span class="proj-tech">ReactJs · TypeScript · Tailwind CSS · MongoDB · Node.js</span>
+          </div>
+          <p class="proj-desc">EV charging dashboard — station discovery, session tracking, cost analytics</p>
+          <ul>
+            <li>Built interactive data visualizations for energy usage and expenses.</li>
+            <li>Simplified EV management with clean, responsive dashboard layout.</li>
+          </ul>
+        </div>
+
+        <hr class="divider">
+
+        <div class="project-entry">
+          <div class="proj-header">
+            <h3>AI Interview Simulator</h3>
+            <span class="proj-tech">ReactJs · Tailwind CSS · Python · Groq API</span>
+          </div>
+          <p class="proj-desc">Mock interview platform with tone & facial performance analysis</p>
+          <ul>
+            <li>Video-based system providing real-time feedback on communication and confidence.</li>
+            <li>Developed during hackathon under tight deadline.</li>
+          </ul>
+        </div>
+
+        <hr class="divider">
+
+        <div class="project-entry">
+          <div class="proj-header">
+            <h3>Crypto Trading Simulator</h3>
+            <span class="proj-tech">ReactJs · Tailwind CSS · Firebase · Crypto APIs</span>
+          </div>
+          <p class="proj-desc">Real-time crypto trading with virtual portfolio management</p>
+          <ul>
+            <li>Live price updates and portfolio tracking for risk-free strategy learning.</li>
+          </ul>
+        </div>
+
+        <hr class="divider">
+
+        <div class="project-entry">
+          <div class="proj-header">
+            <h3>AI Smart Quiz</h3>
+            <span class="proj-tech">ReactJs · Tailwind CSS · TypeScript · Node.js · Groq API</span>
+          </div>
+          <p class="proj-desc">Adaptive quiz platform with AI-generated, difficulty-adjusting questions</p>
+          <ul>
+            <li>Personalized feedback loop improves learning efficiency over sessions.</li>
+          </ul>
+        </div>
+
+        <hr class="divider">
+
+        <div class="project-entry">
+          <div class="proj-header">
+            <h3>Cosmos Atlas</h3>
+            <span class="proj-tech">ReactJs · Tailwind CSS · TypeScript · Zenith API</span>
+          </div>
+          <p class="proj-desc">Interactive space data and mission exploration platform</p>
+        </div>
+
+        <hr class="divider">
+
+        <div class="project-entry">
+          <div class="proj-header">
+            <h3>Edusafe Punjab</h3>
+            <span class="proj-tech">ReactJs · Tailwind CSS · TypeScript · OpenWeather API</span>
+          </div>
+          <p class="proj-desc">Disaster awareness and safety education platform with structured resources</p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<div style="text-align:center; margin:20px;">
+  <button onclick="downloadPDF()" style="
+    padding:10px 20px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:600;
+  ">
+    Download Resume
+  </button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+<script>
+  async function downloadPDF() {
+    const { jsPDF } = window.jspdf;
+
+    const element = document.querySelector(".page");
+
+    const canvas = await html2canvas(element, {
+      scale: 2, // better quality
+      useCORS: true
+    });
+
+    const imgData = canvas.toDataURL("image/png");
+
+    const pdf = new jsPDF("p", "mm", "a4");
+
+    const pageWidth = 210;
+    const pageHeight = 297;
+
+    const imgWidth = pageWidth;
+    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+    let position = 0;
+
+    pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+
+    // Handle multi-page if content is long
+    if (imgHeight > pageHeight) {
+      let heightLeft = imgHeight;
+      let y = 0;
+
+      while (heightLeft > 0) {
+        y = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, "PNG", 0, y, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+    }
+
+    pdf.save("Shreyash_Shinde_Resume.pdf");
+  }
+</script>
+</html>
